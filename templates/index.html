@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitty - Join</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/unique-names-generator@4.7.0/dist/index.umd.js"></script>
+</head>
+<body>
+    <form id="join-form" enctype="multipart/form-data">
+        <input type="text" id="username" name="username" placeholder="make a username..." required>
+        <button type="button" onclick="generateRandomName()">Generate Username</button>
+        <label>Profile pic:</label>
+        <input type="file" id="profilePic" name="profilePic" accept="image/*">
+        <img id="profile_pic" src="#" alt="your image" />
+        <button type="submit" id="join-btn">Join Chat</button>
+    </form>
+
+    <script src="../static/index.js"></script>
+</body>
+</html>

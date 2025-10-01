@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitty</title>
+    <script src="https://unpkg.com/unique-names-generator@4.7.0/dist/index.umd.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <input type="text" id="username" placeholder="make a username...">
+    <button onclick="generateRandomName()">Generate Username</button>
+    <label>Profile pic:</label>
+    <input type="file" id="profilePic" accept="image/*" onchange="readURL(this);" />
+    <img id="blah" src="#" alt="your image" />
+    <p>256x256 recommended</p>
+    <button id="join-btn">Join Chat</button>
+
+    <script src="../static/index.js"></script>
+</body>
+</html>
