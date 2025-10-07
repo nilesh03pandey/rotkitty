@@ -60,3 +60,11 @@ $(document).ready(function() {
         });
     });
 });
+
+
+$('#profilePic').on('change', function(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) { $('#profile_pic').hide(); return; }
+  const url = URL.createObjectURL(file);
+  $('#profile_pic').attr('src', url).show().on('load', ()=> URL.revokeObjectURL(url) );
+});

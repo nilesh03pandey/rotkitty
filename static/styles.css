@@ -1,0 +1,305 @@
+/* styles.css */
+
+/* Fonts: UnifrakturCook for a gothic accent, Inconsolata for nerdy monospace */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=UnifrakturCook:wght@700&display=swap');
+
+:root{
+  --bg-1: #0b0b0d;        /* main black */
+  --bg-2: #121216;        /* secondary */
+  --accent-1: #7b1e2d;    /* deep wine/red */
+  --accent-2: #5b2db1;    /* purple */
+  --glow: rgba(123,30,45,0.18);
+  --muted: #8b8890;
+  --nerd: #9fffb0;        /* slightly electric green for tiny highlights */
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family: 'Inconsolata', monospace;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(91,45,177,0.12), transparent 6%),
+    radial-gradient(1000px 500px at 90% 90%, rgba(123,30,45,0.08), transparent 8%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color:#e8e6ea;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* container: give the form a card with rough/rotten border */
+#join-form{
+  width:380px;
+  max-width:92vw;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.007));
+  border-radius:16px;
+  padding:26px;
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.03);
+  position:relative;
+  overflow:hidden;
+  backdrop-filter: blur(3px) saturate(120%);
+  outline: 2px solid transparent;
+}
+
+/* evil torn paper accent on top */
+#join-form::before{
+  content:"";
+  position:absolute;
+  left:-40%;
+  top:-20%;
+  width:220%;
+  height:40%;
+  background: repeating-linear-gradient( -45deg, rgba(0,0,0,0.09) 0 3px, rgba(0,0,0,0.02) 3px 6px);
+  transform: rotate(-6deg);
+  opacity:0.12;
+  pointer-events:none;
+}
+
+/* Title-like badge (goth font) */
+#join-form::after{
+  content:"KITTY";
+  font-family: 'UnifrakturCook', serif;
+  position:absolute;
+  top:-20px;
+  right:18px;
+  letter-spacing:2px;
+  color:var(--accent-2);
+  font-size:34px;
+  opacity:0.12;
+  transform:rotate(-6deg);
+  pointer-events:none;
+}
+
+/* Inputs */
+input[type="text"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.004));
+  color: #eae9ec;
+  font-size:14px;
+  outline:none;
+  margin-bottom:12px;
+  letter-spacing:0.6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* placeholder */
+input::placeholder{ color: rgba(232,230,234,0.35); font-style:italic }
+
+/* file input: hide default and style custom label */
+input[type="file"]{ display:none }
+label[for="profilePic"], label{ 
+  display:inline-block;
+  margin-bottom:10px;
+  font-size:13px;
+  color:var(--muted);
+  cursor:pointer;
+}
+
+/* custom file input button */
+.custom-file-btn{
+  display:inline-block;
+  padding:8px 12px;
+  margin-left:8px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+  font-family:inherit;
+  font-size:13px;
+  color:var(--accent-1);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+}
+
+/* generate button */
+button[type="button"]{
+  background:transparent;
+  color:var(--nerd);
+  border:1px dashed rgba(159,255,176,0.12);
+  padding:8px 10px;
+  border-radius:8px;
+  font-size:13px;
+  cursor:pointer;
+  margin-bottom:10px;
+  transition: all .18s ease;
+}
+button[type="button"]:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(159,255,176,0.06), 0 0 18px rgba(91,45,177,0.06);
+}
+
+/* profile image preview */
+#profile_pic{
+  display:block;
+  width:96px;
+  height:96px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid rgba(123,30,45,0.12);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7), 0 0 18px rgba(91,45,177,0.06);
+  margin:10px 0 18px 0;
+  filter: contrast(0.9) grayscale(0.16) brightness(0.94);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+}
+
+/* hide broken src by default (if src is "#") */
+#profile_pic[src="#"], #profile_pic[src=""]{
+  display:none;
+}
+
+/* submit / join button (dominant) */
+#join-btn{
+  width:100%;
+  margin-top:4px;
+  padding:12px 16px;
+  border-radius:12px;
+  border:none;
+  background: linear-gradient(90deg, rgba(123,30,45,0.95), rgba(91,45,177,0.95));
+  color:white;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  cursor:pointer;
+  box-shadow:
+    0 8px 30px rgba(123,30,45,0.12),
+    0 1px 0 rgba(255,255,255,0.02),
+    0 0 28px rgba(123,30,45,0.18);
+  transition: transform .12s ease, box-shadow .15s ease;
+}
+
+/* dom-like hover: strong press/glow */
+#join-btn:hover{
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 42px rgba(123,30,45,0.22),
+    0 0 48px rgba(91,45,177,0.14);
+}
+
+/* small secondary text under join */
+.small-note{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px;
+  text-align:center;
+}
+
+/* subtle "rotten" border on the whole card */
+.rotten-edge{
+  position:absolute;
+  left:0;right:0;bottom:0;height:8px;
+  background: linear-gradient(90deg, transparent, rgba(123,30,45,0.08), rgba(91,45,177,0.06), transparent);
+  filter: blur(8px);
+  pointer-events:none;
+}
+
+/* responsive tweaks */
+@media (max-width:420px){
+  #join-form{ padding:18px; border-radius:12px }
+  #join-form::after{ display:none }
+  #profile_pic{ width:80px; height:80px }
+}
+
+/* tiny adornments: left edge spikes */
+#join-form .spikes{
+  position:absolute;
+  left:-10px;
+  top:40px;
+  height:60%;
+  width:16px;
+  background:
+    linear-gradient(180deg, transparent 0 20%, rgba(255,255,255,0.02) 20% 22%, transparent 22% 100%);
+  transform:skewX(-12deg);
+  opacity:0.06;
+  pointer-events:none;
+}
+
+
+/* Logo at top center */
+
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Inconsolata:wght@600&display=swap');
+
+body {
+  background: radial-gradient(circle at top left, #0b0b0d, #070709 80%);
+  color: #e8e6ea;
+  font-family: 'Inconsolata', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.rotkitty-logo {
+  text-align: center;
+  user-select: none;
+}
+
+.rotkitty-logo h1 {
+  font-family: 'UnifrakturCook', serif;
+  font-size: 3.5rem;
+  color: #a61e2d;
+  text-shadow:
+    0 0 15px rgba(123,30,45,0.3),
+    0 0 30px rgba(91,45,177,0.2);
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.rotkitty-logo h1 span {
+  font-family: 'Inconsolata', monospace;
+  color: #a07bff;
+  text-shadow:
+    0 0 10px rgba(160,123,255,0.3),
+    0 0 20px rgba(160,123,255,0.2);
+}
+
+.rotkitty-logo::before {
+  content: "🐈‍⬛";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: #7b1e2d;
+  filter: drop-shadow(0 0 10px rgba(123,30,45,0.3));
+}
+
+.tagline {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgba(255,255,255,0.05);
+}
+
+/* Subtle flicker */
+@keyframes flicker {
+  0%, 20%, 22%, 63%, 65%, 100% { opacity: 1; }
+  21%, 64% { opacity: 0.6; }
+}
+.rotkitty-logo h1 {
+  animation: flicker 3s infinite;
+}
+
+
+/*
+refresh icon
+*/
+
+
+.refresh-icon {
+    width: 30px;
+    filter: invert(1) drop-shadow(0 0 6px #ff0080);
+}
