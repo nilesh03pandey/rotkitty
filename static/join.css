@@ -1,0 +1,485 @@
+/* Import fonts: UnifrakturCook for gothic accent, Inconsolata for monospace */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=UnifrakturCook:wght@700&display=swap');
+
+/* CSS custom properties for consistent theming */
+:root {
+  --bg-1: #0b0b0d; /* Main black */
+  --bg-2: #121216; /* Secondary background */
+  --accent-1: #7b1e2d; /* Deep wine/red */
+  --accent-2: #5b2db1; /* Purple */
+  --glow: rgba(123, 30, 45, 0.18);
+  --muted: #8b8890;
+  --nerd: #9fffb0; /* Electric green for highlights */
+  --text: #e8e6ea;
+}
+
+/* Reset defaults and set global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inconsolata', monospace;
+  background: 
+    radial-gradient(1200px 600px at 10% 10%, rgba(91, 45, 177, 0.12), transparent 6%),
+    radial-gradient(1000px 500px at 90% 90%, rgba(123, 30, 45, 0.08), transparent 8%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Logo and tagline styling */
+.rotkitty-logo {
+  text-align: center;
+  margin-bottom: 2rem;
+  user-select: none;
+  position: relative;
+}
+
+.rotkitty-logo h1 {
+  font-family: 'UnifrakturCook', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-1);
+  text-shadow: 
+    0 0 15px rgba(123, 30, 45, 0.3),
+    0 0 30px rgba(91, 45, 177, 0.2);
+  letter-spacing: 2px;
+  animation: flicker 3s infinite;
+}
+
+.rotkitty-logo h1 span {
+  font-family: 'Inconsolata', monospace;
+  color: #a07bff;
+  text-shadow: 
+    0 0 10px rgba(160, 123, 255, 0.3),
+    0 0 20px rgba(160, 123, 255, 0.2);
+}
+
+.rotkitty-logo .tagline {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.05);
+}
+
+.rotkitty-logo::before {
+  content: "🐈‍⬛";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: var(--accent-1);
+  filter: drop-shadow(0 0 10px rgba(123, 30, 45, 0.3));
+}
+
+/* Flicker animation for logo */
+@keyframes flicker {
+  0%, 20%, 22%, 63%, 65%, 100% { opacity: 1; }
+  21%, 64% { opacity: 0.6; }
+}
+
+/* Form container */
+#join-form {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.007));
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(3px) saturate(120%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Torn paper accent on form */
+#join-form::before {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: -20%;
+  width: 220%;
+  height: 40%;
+  background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.09) 0 3px, rgba(0, 0, 0, 0.02) 3px 6px);
+  transform: rotate(-6deg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* "KITTY" badge on form */
+#join-form::after {
+  content: "KITTY";
+  font-family: 'UnifrakturCook', serif;
+  position: absolute;
+  top: -20px;
+  right: 18px;
+  letter-spacing: 2px;
+  color: var(--accent-2);
+  font-size: 2rem;
+  opacity: 0.12;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* Input row for username and refresh button */
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+#username {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.004));
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+#username::placeholder {
+  color: rgba(232, 230, 234, 0.35);
+  font-style: italic;
+}
+
+#username:focus {
+  border-color: var(--accent-1);
+}
+
+/* Refresh button */
+.icon-btn {
+  background: transparent;
+  border: 1px dashed rgba(159, 255, 176, 0.12);
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.18s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(159, 255, 176, 0.06), 0 0 18px rgba(91, 45, 177, 0.06);
+}
+
+.refresh-icon {
+  width: 24px;
+  height: 24px;
+  filter: invert(1) drop-shadow(0 0 6px #ff0080);
+  transition: transform 0.3s ease;
+}
+
+.icon-btn:hover .refresh-icon {
+  transform: rotate(360deg);
+}
+
+/* Profile picture container */
+.profile-pic-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.file-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#profilePic {
+  display: none; /* Hidden, as custom label is used */
+}
+
+/* Custom file input button */
+.file-label::after {
+  content: "Choose File";
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.005));
+  font-size: 0.8rem;
+  color: var(--accent-1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* Profile picture preview */
+#profile_pic {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(123, 30, 45, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(91, 45, 177, 0.06);
+  margin-left: 0.5rem;
+  filter: contrast(0.9) grayscale(0.16) brightness(0.94);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+/* Join button */
+#join-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, rgba(123, 30, 45, 0.95), rgba(91, 45, 177, 0.95));
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 30px rgba(123, 30, 45, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.02),
+    0 0 28px rgba(123, 30, 45, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+#join-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 18px 42px rgba(123, 30, 45, 0.22),
+    0 0 48px rgba(91, 45, 177, 0.14);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rotkitty-logo h1 {
+    font-size: 2rem;
+  }
+
+  #join-form {
+    max-width: 350px;
+    padding: 1rem;
+  }
+
+  #username, #join-btn {
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  #profile_pic {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .rotkitty-logo {
+    margin-bottom: 1.5rem;
+  }
+
+  .rotkitty-logo h1 {
+    font-size: 1.75rem;
+  }
+
+  .rotkitty-logo::before {
+    top: -30px;
+    font-size: 1.5rem;
+  }
+
+  #join-form {
+    max-width: 100%;
+    padding: 0.75rem;
+  }
+
+  #join-form::after {
+    display: none;
+  }
+
+  .input-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .profile-pic-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #username, #join-btn {
+    width: 100%;
+  }
+
+  .icon-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .refresh-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  #profile_pic {
+    margin-left: 0;
+  }
+}
+
+/* File input and label */
+.file-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+#profilePic {
+  display: none; /* Hidden, as custom label is used */
+}
+
+/* Custom file input button */
+.file-label::after {
+  content: "Choose File";
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  margin-left: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.005));
+  font-size: 0.8rem;
+  color: var(--accent-1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* Profile picture preview */
+#profile_pic {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(123, 30, 45, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(91, 45, 177, 0.06);
+  margin: 0.5rem 0 1rem;
+  filter: contrast(0.9) grayscale(0.16) brightness(0.94);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+/* Join button */
+#join-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, rgba(123, 30, 45, 0.95), rgba(91, 45, 177, 0.95));
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 30px rgba(123, 30, 45, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.02),
+    0 0 28px rgba(123, 30, 45, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+#join-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 18px 42px rgba(123, 30, 45, 0.22),
+    0 0 48px rgba(91, 45, 177, 0.14);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rotkitty-logo h1 {
+    font-size: 2rem;
+  }
+
+  #join-form {
+    max-width: 350px;
+    padding: 1rem;
+  }
+
+  #username, #join-btn {
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  #profile_pic {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .rotkitty-logo {
+    margin-bottom: 1.5rem;
+  }
+
+  .rotkitty-logo h1 {
+    font-size: 1.75rem;
+  }
+
+  .rotkitty-logo::before {
+    top: -30px;
+    font-size: 1.5rem;
+  }
+
+  #join-form {
+    max-width: 100%;
+    padding: 0.75rem;
+  }
+
+  #join-form::after {
+    display: none;
+  }
+
+  .input-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  #username, #join-btn {
+    width: 100%;
+  }
+
+  .icon-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .refresh-icon {
+    width: 20px;
+    height: 20px;
+  }
+}

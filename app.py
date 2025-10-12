@@ -33,8 +33,8 @@ def join():
         profile_pic.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
         profile_pic_path = f'uploads/{filename}'
 
-    # In a real app, store username and profile_pic_path in a database or session
-    # For simplicity, we'll pass the username via query parameter
+        print(profile_pic_path)
+
     return jsonify({'success': True})
 
 @app.route('/chat')
