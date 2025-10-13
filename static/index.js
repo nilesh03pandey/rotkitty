@@ -68,3 +68,19 @@ $('#profilePic').on('change', function(e){
   const url = URL.createObjectURL(file);
   $('#profile_pic').attr('src', url).show().on('load', ()=> URL.revokeObjectURL(url) );
 });
+
+
+document.getElementById('joinForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const response = await fetch('/join', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            if (data.success) {
+                window.location.href = data.redirect;
+            } else {
+                alert(data.error);
+            }
+        });

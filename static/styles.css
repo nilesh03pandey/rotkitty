@@ -265,7 +265,7 @@ body {
 }
 
 .rotkitty-logo::before {
-  content: "🐈‍⬛";
+  content: "cat";
   position: absolute;
   top: -60px;
   left: 50%;

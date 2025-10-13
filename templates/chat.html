@@ -1,16 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitty - Chat</title>
+    <title>Chat</title>
 </head>
 <body>
-    <h1>Welcome to the Chat, {{ username }}!</h1>
-    <div id="chat-box">
-        <p>Chat messages will appear here...</p>
-    </div>
-    <input type="text" id="message" placeholder="Type a message...">
-    <button onclick="alert('Chat functionality not implemented yet!')">Send</button>
+    <h1>Welcome, {{ username }}!</h1>
+    <img src="{{ url_for('static', filename=profile_pic) }}" alt="Profile Picture" width="100">
+    <p>This is the chat page.</p>
 </body>
 </html>
