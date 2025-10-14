@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Void Channel - RotKitty</title>
     <link rel="stylesheet" href="../static/join.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     <style>
         .back-link {
             position: absolute;
@@ -72,8 +71,7 @@
             100% { transform: rotate(360deg); }
         }
 
-        #create-btn:disabled,
-        #invite-btn:disabled {
+        #create-btn:disabled {
             background: linear-gradient(90deg, rgba(123,30,45,0.4), rgba(91,45,177,0.4));
             cursor: not-allowed;
             transform: none;
@@ -102,6 +100,7 @@
             border-radius: 6px;
             border: 1px solid rgba(159,255,176,0.1);
             word-break: break-all;
+            margin: 0.5rem 0;
         }
 
         .copy-btn {
@@ -122,132 +121,153 @@
             border-color: var(--nerd);
         }
 
-        .privacy-toggle {
+        .chat-type-selector {
             display: flex;
-            align-items: center;
-            margin: 1rem 0;
             gap: 1rem;
-        }
-
-        .toggle-switch {
-            position: relative;
-            width: 50px;
-            height: 24px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .toggle-switch.active {
-            background: var(--nerd);
-        }
-
-        .toggle-knob {
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 20px;
-            height: 20px;
-            background: var(--bg-1);
-            border-radius: 50%;
-            transition: transform 0.3s;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .toggle-switch.active .toggle-knob {
-            transform: translateX(26px);
-        }
-
-        .form-section {
             margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            flex-wrap: wrap;
         }
 
-        .form-section:last-child {
-            border-bottom: none;
+        .chat-type-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 0.8rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            color: var(--muted);
+            font-family: 'Inconsolata', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .chat-type-btn.active,
+        .chat-type-btn:hover {
+            border-color: var(--accent-1);
+            color: #e8e6ea;
+            background: linear-gradient(90deg, rgba(123,30,45,0.1), rgba(91,45,177,0.1));
+            box-shadow: 0 0 15px rgba(123,30,45,0.2);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-group.hidden {
+            display: none;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.004));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 6px;
+            color: #eae9ec;
+            font-family: inherit;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(232,230,234,0.3);
+        }
+
+        .participant-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .participant-tag {
+            background: rgba(91,45,177,0.2);
+            color: var(--nerd);
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(159,255,176,0.2);
         }
     </style>
 </head>
 <body>
     <a href="/chat" class="back-link">← RETURN TO VOID</a>
 
-    <form id="create-form" enctype="multipart/form-data">
+    <form id="create-form">
         <div id="error" class="error"></div>
         <div id="success" class="success"></div>
 
         <div style="margin-bottom: 2rem; text-align: center;">
-            <h2 style="color: var(--accent-1); letter-spacing: 3px; margin-bottom: 0.5rem;">FORGE CHANNEL</h2>
-            <div style="color: var(--muted); font-size: 0.9rem;">Birth a new corruption vector</div>
+            <h2 style="color: var(--accent-1); letter-spacing: 3px; margin-bottom: 0.5rem;">FORGE CONNECTION</h2>
+            <div style="color: var(--muted); font-size: 0.9rem;">Initiate private decay protocol</div>
         </div>
 
-        <div class="form-section">
-            <label for="channelName">CHANNEL DESIGNATION</label>
-            <input type="text" 
-                   id="channelName" 
-                   name="channelName" 
-                   placeholder="e.g. 'NEON_DECAY' or 'VOID_666'..."
-                   required 
-                   maxlength="50"
-                   pattern="[A-Za-z0-9_-]+"
-                   title="Use letters, numbers, underscores, and hyphens only">
-            <div style="color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem;">
-                Channel name must be unique and follow void protocol (alphanumeric + _ -)
-            </div>
-        </div>
-
-        <div class="form-section">
-            <label for="channelDescription">CORRUPTION MANIFESTO</label>
-            <input type="text" 
-                   id="channelDescription" 
-                   name="channelDescription" 
-                   placeholder="Brief description of this corrupted realm..."
-                   maxlength="200">
-        </div>
-
-        <div class="form-section">
-            <label>VOID ACCESS PROTOCOL</label>
-            <div class="privacy-toggle">
-                <span style="color: var(--muted); font-size: 0.9rem;">Public Channel</span>
-                <div class="toggle-switch" id="privacyToggle">
-                    <div class="toggle-knob"></div>
-                </div>
-                <span style="color: var(--muted); font-size: 0.9rem;">Private Channel</span>
-            </div>
-            <input type="hidden" id="isPrivate" name="isPrivate" value="false">
-            <div style="color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem;">
-                Public: Anyone can join • Private: Invite-only access
-            </div>
-        </div>
-
-        <div class="form-section">
-            <label for="channelIcon">CHANNEL GLYPH (Optional)</label>
-            <input type="file" id="channelIcon" name="channelIcon" accept="image/*">
-            <label for="channelIcon" class="custom-file-btn">UPLOAD GLYPH</label>
-            <button type="button" onclick="generateChannelGlyph()" style="margin-top: 0.5rem;">
-                GENERATE GLITCH GLYPH
+        <div class="chat-type-selector">
+            <button type="button" class="chat-type-btn active" data-type="one-on-one">
+                👤 1:1 CHAT
             </button>
-            <img id="channel_glyph" src="#" alt="Channel Glyph" 
-                 style="display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 8px; margin: 10px auto; border: 2px solid rgba(123,30,45,0.2);">
+            <button type="button" class="chat-type-btn" data-type="group">
+                👥 PRIVATE GROUP
+            </button>
         </div>
 
-        <button type="submit" id="create-btn">FORGE CHANNEL</button>
+        <div class="input-group" id="one-on-one-group">
+            <label for="participantName">TARGET OPERATIVE</label>
+            <input type="text" 
+                   id="participantName" 
+                   name="participantName" 
+                   placeholder="Enter username of target..."
+                   required>
+            <div class="participant-tags" id="one-on-one-tags"></div>
+        </div>
+
+        <div class="input-group hidden" id="group-group">
+            <label for="groupName">GROUP DESIGNATION</label>
+            <input type="text" 
+                   id="groupName" 
+                   name="groupName" 
+                   placeholder="e.g. 'SHADOW_COLLECTIVE' or 'NEON_PACT'...">
+            
+            <label for="groupParticipants" style="margin-top: 1rem; display: block;">OPERATIVES (comma separated)</label>
+            <input type="text" 
+                   id="groupParticipants" 
+                   name="groupParticipants" 
+                   placeholder="username1, username2, username3...">
+            <div class="participant-tags" id="group-tags"></div>
+        </div>
+
+        <input type="hidden" id="chatType" name="chatType" value="one-on-one">
+
+        <button type="submit" id="create-btn">INITIALIZE CONNECTION</button>
         
         <div id="loading" class="loading">
             <div class="spinner"></div>
-            <p>Initializing quantum forge...</p>
+            <p>Establishing encrypted tunnel...</p>
         </div>
 
         <div id="channel-preview" class="channel-preview" style="display: none;">
-            <h3 style="color: var(--accent-2); margin-bottom: 1rem;">CHANNEL FORGED</h3>
+            <h3 style="color: var(--accent-2); margin-bottom: 1rem;">CONNECTION FORGED</h3>
             <div style="margin-bottom: 1rem;">
-                <strong>Access Code:</strong>
+                <strong>Private Access Code:</strong>
                 <div id="channelCode" class="channel-code"></div>
             </div>
-            <button type="button" class="copy-btn" onclick="copyInviteCode()">COPY INVITE</button>
-            <button id="invite-btn" class="join-btn" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 1rem;">
-                ENTER FORGED CHANNEL
+            <button type="button" class="copy-btn" onclick="copyInviteCode()">COPY ACCESS CODE</button>
+            <button type="button" id="enter-btn" class="join-btn" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 1rem;">
+                ENTER SECURE CHANNEL
             </button>
         </div>
     </form>
@@ -259,7 +279,7 @@
             const errorDiv = document.getElementById('error');
             errorDiv.textContent = message;
             errorDiv.style.display = 'block';
-            setTimeout(() => errorDiv.style.display = 'none', 6000);
+            setTimeout(() => errorDiv.style.display = 'none', 5000);
         }
 
         function showSuccess(message) {
@@ -268,41 +288,48 @@
             successDiv.style.display = 'block';
         }
 
-        function generateChannelGlyph() {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = 64;
-            canvas.height = 64;
+        function updateTags(inputId, tagsContainerId) {
+            const input = document.getElementById(inputId);
+            const tagsContainer = document.getElementById(tagsContainerId);
+            const value = input.value.trim();
             
-            // Create glitchy channel glyph
-            const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-            gradient.addColorStop(0, 'rgba(123,30,45,0.8)');
-            gradient.addColorStop(0.5, 'rgba(91,45,177,0.6)');
-            gradient.addColorStop(1, 'rgba(11,11,13,0.9)');
-            
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, 64, 64);
-            
-            // Add glitch lines
-            ctx.strokeStyle = var(--nerd);
-            ctx.lineWidth = 1;
-            for (let i = 0; i < 5; i++) {
-                ctx.beginPath();
-                ctx.moveTo(Math.random() * 64, 0);
-                ctx.lineTo(Math.random() * 64, 64);
-                ctx.stroke();
+            if (value) {
+                const usernames = value.split(',').map(u => u.trim()).filter(u => u);
+                tagsContainer.innerHTML = usernames.map(username => 
+                    `<span class="participant-tag">${username}</span>`
+                ).join('');
+            } else {
+                tagsContainer.innerHTML = '';
             }
-            
-            // Add symbol
-            ctx.fillStyle = var(--nerd);
-            ctx.font = '24px Inconsolata';
-            ctx.textAlign = 'center';
-            ctx.fillText('⚡', 32, 40);
-            
-            const preview = document.getElementById('channel_glyph');
-            preview.src = canvas.toDataURL();
-            preview.style.display = 'block';
         }
+
+        // Chat type selection
+        document.querySelectorAll('.chat-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.chat-type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const type = btn.dataset.type;
+                document.getElementById('chatType').value = type;
+                
+                document.getElementById('one-on-one-group').classList.toggle('hidden', type !== 'one-on-one');
+                document.getElementById('group-group').classList.toggle('hidden', type !== 'group');
+                
+                // Toggle required attributes
+                document.getElementById('participantName').required = type === 'one-on-one';
+                document.getElementById('groupName').required = type === 'group';
+                document.getElementById('groupParticipants').required = type === 'group';
+            });
+        });
+
+        // Live tag updates
+        document.getElementById('participantName').addEventListener('input', () => {
+            updateTags('participantName', 'one-on-one-tags');
+        });
+
+        document.getElementById('groupParticipants').addEventListener('input', () => {
+            updateTags('groupParticipants', 'group-tags');
+        });
 
         function copyInviteCode() {
             navigator.clipboard.writeText(generatedChannelCode).then(() => {
@@ -314,69 +341,46 @@
                     btn.textContent = originalText;
                     btn.style.background = 'transparent';
                 }, 2000);
+            }).catch(() => {
+                showError('Failed to copy to clipboard');
             });
         }
-
-        // Privacy toggle
-        document.getElementById('privacyToggle').addEventListener('click', () => {
-            const toggle = document.getElementById('privacyToggle');
-            const isPrivateInput = document.getElementById('isPrivate');
-            
-            toggle.classList.toggle('active');
-            isPrivateInput.value = toggle.classList.contains('active');
-        });
-
-        // Channel icon preview
-        document.getElementById('channelIcon').addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            const preview = document.getElementById('channel_glyph');
-            
-            if (file) {
-                if (file.size > 2 * 1024 * 1024) {
-                    showError('Glyph corruption limit exceeded (2MB max)');
-                    event.target.value = '';
-                    return;
-                }
-                
-                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
-                if (!allowedTypes.includes(file.type)) {
-                    showError('Only JPEG, PNG, GIF glyphs accepted');
-                    event.target.value = '';
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
-                };
-                reader.readAsDataURL(file);
-            }
-        });
 
         document.getElementById('create-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            const formData = new FormData(e.target);
+            const chatType = document.getElementById('chatType').value;
             const createBtn = document.getElementById('create-btn');
             const loading = document.getElementById('loading');
-            const channelName = document.getElementById('channelName').value.trim();
-
-            if (!channelName) {
-                showError('Channel designation required for forge protocol');
-                return;
+            
+            let validationError = '';
+            
+            if (chatType === 'one-on-one') {
+                const participantName = document.getElementById('participantName').value.trim();
+                if (!participantName) {
+                    validationError = 'Target operative required for 1:1 connection';
+                }
+            } else if (chatType === 'group') {
+                const groupName = document.getElementById('groupName').value.trim();
+                const participants = document.getElementById('groupParticipants').value.trim();
+                if (!groupName) {
+                    validationError = 'Group designation required';
+                } else if (!participants) {
+                    validationError = 'At least one operative required for group';
+                }
             }
-
-            if (!/^[A-Za-z0-9_-]+$/.test(channelName)) {
-                showError('Channel name must contain only letters, numbers, underscores, and hyphens');
+            
+            if (validationError) {
+                showError(validationError);
                 return;
             }
 
             createBtn.disabled = true;
-            createBtn.textContent = 'FORGING...';
+            createBtn.textContent = 'CONNECTING...';
             loading.style.display = 'block';
 
             try {
+                const formData = new FormData(e.target);
                 const response = await fetch('/create-channel', {
                     method: 'POST',
                     body: formData
@@ -385,32 +389,32 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    showSuccess(`Channel "${channelName}" successfully forged!`);
-                    generatedChannelCode = data.channelCode || `VOID-${Date.now()}`;
+                    showSuccess(`Private ${chatType === 'one-on-one' ? '1:1' : 'group'} connection forged!`);
+                    generatedChannelCode = data.channelCode;
                     document.getElementById('channelCode').textContent = generatedChannelCode;
                     document.getElementById('channel-preview').style.display = 'block';
                     createBtn.style.display = 'none';
                     
-                    // Auto-join the created channel
-                    document.getElementById('invite-btn').onclick = () => {
+                    document.getElementById('enter-btn').onclick = () => {
                         window.location.href = `/chat?channel=${encodeURIComponent(generatedChannelCode)}`;
                     };
                 } else {
-                    showError(data.error || 'Forge protocol failed - void rejection');
+                    showError(data.error || 'Connection protocol failed');
                 }
             } catch (error) {
                 console.error('Error:', error);
-                showError('Quantum forge collapsed. Retry initialization.');
+                showError('Quantum tunnel collapsed. Retry connection.');
             } finally {
                 createBtn.disabled = false;
-                createBtn.textContent = 'FORGE CHANNEL';
+                createBtn.textContent = 'INITIALIZE CONNECTION';
                 loading.style.display = 'none';
             }
         });
 
         // Initialize
         window.addEventListener('load', () => {
-            generateChannelGlyph();
+            // Default to 1:1 chat
+            document.querySelector('.chat-type-btn[data-type="one-on-one"]').click();
         });
     </script>
 </body>
