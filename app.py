@@ -2,6 +2,8 @@ from flask import Flask, request, render_template, redirect, url_for, jsonify, s
 from flask_session import Session
 import os
 import uuid
+import secrets
+import string
 
 app = Flask(__name__)
 
@@ -28,6 +30,49 @@ def index():
 def join_chat():
 
     return render_template('join.html')
+
+
+@app.route('/create-chat', methods=['POST', 'GET'])
+def create_channel():
+    """Create a new chat channel"""
+    channel_name = request.form.get('channelName')
+    channel_description = request.form.get('channelDescription', '')
+    is_private = request.form.get('isPrivate') == 'true'
+    channel_icon = request.files.get('channelIcon')
+    
+    if not channel_name:
+        return jsonify({'success': False, 'error': 'Channel designation required'}), 400
+    
+    if not re.match(r'^[A-Za-z0-9_-]+$', channel_name):
+        return jsonify({'success': False, 'error': 'Invalid channel name format'}), 400
+    
+    # Generate unique channel code
+    channel_code = ''.join(secrets.choice(string.ascii_uppercase + string.digits) 
+                          for _ in range(8)) if is_private else channel_name
+    
+    # Handle channel icon upload
+    channel_icon_path = None
+    if channel_icon and channel_icon.filename:
+        if allowed_file(channel_icon.filename):
+            filename = f"channel_{channel_code}_{uuid.uuid4().hex[:8]}.{channel_icon.filename.rsplit('.', 1)[1].lower()}"
+            channel_icon.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+            channel_icon_path = f'uploads/{filename}'
+    
+    # Store channel data (in production, use database)
+    session['current_channel'] = {
+        'code': channel_code,
+        'name': channel_name,
+        'description': channel_description,
+        'is_private': is_private,
+        'icon': channel_icon_path,
+        'creator': session.get('username', 'Unknown')
+    }
+    
+    return jsonify({
+        'success': True, 
+        'channelCode': channel_code,
+        'message': f'Channel {channel_name} forged successfully'
+    })
 
 @app.route('/join', methods=['POST'])
 def join():
