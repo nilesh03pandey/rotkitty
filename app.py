@@ -21,26 +21,13 @@ def allowed_file(filename):
 
 @app.route('/', methods=['GET'])
 def index():
-    # Check for query parameters in GET request
-    username = request.args.get('username')
-    profile_pic = request.args.get('profilePic')
 
-    if username and profile_pic:
-        # Verify if the profile picture exists in uploads folder
-        profile_pic_path = f'uploads/{profile_pic}'
-        full_path = os.path.join(app.config['UPLOAD_FOLDER'], profile_pic)
-        if os.path.exists(full_path) and allowed_file(profile_pic):
-            session['username'] = username
-            session['profile_pic'] = profile_pic_path
-            return redirect(url_for('chat'))
-        else:
-            # Log the error and return JSON response
-            error_msg = f"Profile picture '{profile_pic}' not found in {app.config['UPLOAD_FOLDER']} or invalid format"
-            print(error_msg)  # For debugging
-            return jsonify({'success': False, 'error': error_msg}), 400
-    
-    # If no query parameters, render the index page
     return render_template('index.html')
+
+@app.route('/join-chat', methods=['GET'])
+def join_chat():
+
+    return render_template('join.html')
 
 @app.route('/join', methods=['POST'])
 def join():
